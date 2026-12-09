@@ -34,14 +34,18 @@ Run `make run` from the project root so the CSV path resolves.
 For satellite $i$, the receiver measures
 
 $$
-\rho_i = \lVert \mathbf{s}_i - \mathbf{x} \rVert \; + \; c\,b \; - \; c\,\delta t_{s,i} \; + \; \varepsilon_i
+\rho_i = \lVert \mathbf{s}_i - \mathbf{x} \rVert + c \cdot b - c \cdot \delta t_{s,i} + \varepsilon_i
 $$
 
-where $\mathbf{x}$ is the receiver position, $\mathbf{s}_i$ the satellite position,
-$b$ the receiver clock bias, $\delta t_{s,i}$ the satellite clock error, and
-$\varepsilon_i \sim \mathcal{N}(0,\sigma^2)$ the measurement noise.
+where
 
-A clock error $\Delta t$ is a range error of $c\,\Delta t$, so
+- $\mathbf{x}$ is the receiver position,
+- $\mathbf{s}_i$ is the position of satellite $i$,
+- $b$ is the receiver clock bias,
+- $\delta t_{s,i}$ is the satellite clock error,
+- $\varepsilon_i \sim \mathcal{N}(0, \sigma^2)$ is the measurement noise.
+
+A clock error $\Delta t$ is a range error of $c \Delta t$, so
 
 $$
 c \times 1\ \text{ns} \approx 0.2998\ \text{m}.
@@ -50,7 +54,7 @@ $$
 The receiver clock is modelled as a bias plus a constant drift:
 
 $$
-b(t) = b_0 + d\,t .
+b(t) = b_0 + d \cdot t .
 $$
 
 ### Relativistic clock rate
@@ -60,8 +64,8 @@ $GM$ is Earth's gravitational parameter, $R_E$ its radius and $r$ the orbit radi
 
 $$
 \begin{aligned}
-\text{special relativity (velocity):}\quad & \frac{\Delta f}{f}\bigg|_{\mathrm{SR}} = -\frac{v^{2}}{2c^{2}} && \approx -7.21\ \mu\text{s/day} \\[6pt]
-\text{general relativity (gravity):}\quad & \frac{\Delta f}{f}\bigg|_{\mathrm{GR}} = \frac{GM}{c^{2}}\left(\frac{1}{R_E}-\frac{1}{r}\right) && \approx +45.65\ \mu\text{s/day} \\[6pt]
+\text{special relativity (velocity):}\quad & \frac{\Delta f}{f}\bigg|_{\mathrm{SR}} = -\frac{v^{2}}{2c^{2}} && \approx -7.21\ \mu\text{s/day} \\
+\text{general relativity (gravity):}\quad & \frac{\Delta f}{f}\bigg|_{\mathrm{GR}} = \frac{GM}{c^{2}}\left(\frac{1}{R_E}-\frac{1}{r}\right) && \approx +45.65\ \mu\text{s/day} \\
 \text{net:}\quad & \frac{\Delta f}{f}\bigg|_{\mathrm{net}} = \frac{GM}{c^{2}}\left(\frac{1}{R_E}-\frac{3}{2r}\right) && \approx +38.44\ \mu\text{s/day}
 \end{aligned}
 $$
@@ -94,7 +98,7 @@ Each Gauss-Newton step solves the least-squares problem
 $$
 \boldsymbol{\delta} = \left(G^{\top}G\right)^{-1} G^{\top}\left(\boldsymbol{\rho} - \hat{\boldsymbol{\rho}}\right),
 \qquad
-\hat{\rho}_i = \lVert \mathbf{s}_i - \mathbf{x} \rVert + c\,b
+\hat{\rho}_i = \lVert \mathbf{s}_i - \mathbf{x} \rVert + c \cdot b
 $$
 
 then updates
@@ -102,7 +106,7 @@ then updates
 $$
 \mathbf{x} \leftarrow \mathbf{x} + \boldsymbol{\delta}_{1:3},
 \qquad
-c\,b \leftarrow c\,b + \delta_4 ,
+c \cdot b \leftarrow c \cdot b + \delta_4 ,
 $$
 
 and repeats until $\lVert \boldsymbol{\delta} \rVert < 1\ \mu\text{m}$.
@@ -111,7 +115,7 @@ The same linear algebra predicts how a set of range errors $\Delta\boldsymbol{\r
 error in the solution. Experiments 1, 4 and 5 compare against this prediction:
 
 $$
-\Delta\hat{\mathbf{x}} = \left(G^{\top}G\right)^{-1} G^{\top}\,\Delta\boldsymbol{\rho}
+\Delta\hat{\mathbf{x}} = \left(G^{\top}G\right)^{-1} G^{\top} \Delta\boldsymbol{\rho}
 $$
 
 ### Dilution of precision (DOP)
@@ -123,11 +127,11 @@ $$
 \qquad
 \mathrm{TDOP} = \sqrt{Q_{44}},
 \qquad
-\mathrm{GDOP} = \sqrt{\operatorname{tr}Q}
+\mathrm{GDOP} = \sqrt{\mathrm{tr}(Q)}
 $$
 
 $$
-\mathrm{VDOP} = \sqrt{\hat{\mathbf{n}}^{\top} Q_{1:3,1:3}\,\hat{\mathbf{n}}},
+\mathrm{VDOP} = \sqrt{\hat{\mathbf{n}}^{\top} Q_{1:3,1:3} \hat{\mathbf{n}}},
 \qquad
 \mathrm{HDOP} = \sqrt{\mathrm{PDOP}^{2} - \mathrm{VDOP}^{2}}
 $$
@@ -147,7 +151,7 @@ $$
    $24$ h.
 2. **Clock drift.** With $d = 100$ ns/s, estimating the clock every epoch keeps
    position error at $0$. Ignoring the drift gives $2.97$ km at $60$ s.
-3. **Noise.** Monte Carlo RMS matches $\sigma\,\mathrm{PDOP}$ to within about $1\%$
+3. **Noise.** Monte Carlo RMS matches $\sigma \cdot \mathrm{PDOP}$ to within about $1\%$
    ($\sigma = 5$ m gives $9.45$ m against a predicted $9.39$ m).
 4. **Timing sensitivity.** $10$ ns on one satellite gives $2.58$ m of position
    error. The same $10$ ns on all satellites gives $0$ m, all of it going into
