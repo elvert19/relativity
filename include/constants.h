@@ -3,7 +3,7 @@
 
 /* Physical constants in SI units, defined once so every module agrees.
  * `static const double` is preferred over #define: it is typed, it shows
- * up in the debugger, and it respects scope. *
+ * up in the debugger, and it respects scope. */
 
 static const double PI                 = 3.14159265358979323846;
 static const double DEG2RAD            = 3.14159265358979323846 / 180.0;
